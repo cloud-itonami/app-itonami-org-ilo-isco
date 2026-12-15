@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-org-ilo-isco-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiOrgIloIsco",
+  "ontologySha256": "e725713c66f075d46e988b1e653912dc82a0f3fbb5dfcfba8dbce046156ca563",
+  "ontologyMetadataSha256": "4133cc6debc34f5659cbcf31778fe0c115d67cff2e3e80bde52dec654a6d623d",
+  "sdkTreeSha256": "f84653e8d8281eb3efcb7cf4418e2ccf3f58cac5323e05cbc69af9af1c76dcbf",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "366bcaebceaccdb8c48a42efdd986af1b8be5e011f43df4d40826a175eacf086"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "57c8df0d5311ea936b58c60398abb185a1293484bb41dbe4732792a51bd2fff0"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "8906a7fa53c536de722cc99b92454358c3f5fec2ba2c6319aa3e805f8ecee407"
+    },
+    {
+      "path": "sdk/ontology/actions/activateIscoOperationalBlueprint.ts",
+      "sha256": "645f5105e05a8effe9d20994c38c0ccbf1a418a9abee89d31cdcaa2f8c408c87"
+    },
+    {
+      "path": "sdk/ontology/actions/promoteIscoOccupationalNode.ts",
+      "sha256": "358aaa3daf1b74c0e903b81146a1a59c8ef2d9ccfcb28846b317eb6f26a04e2c"
+    },
+    {
+      "path": "sdk/ontology/actions/registerIscoMigrationRecord.ts",
+      "sha256": "4576a9707566a4a7621190c42fdc098b4a155d0ce538b104bcd95ef738699e43"
+    },
+    {
+      "path": "sdk/ontology/actions/resolveCatalogBoundaryDeclaration.ts",
+      "sha256": "4cb5ba140007911aa880d6a8deb8df9fc6ca5ab3261e49eb8e4a1a9b31ca9f17"
+    },
+    {
+      "path": "sdk/ontology/actions/reviewIscoWorkforceCoordination.ts",
+      "sha256": "ab9a87385c897d24f90a00f9a10f4f3c368d1d0c6376bcbdd46979c82329e4b5"
+    },
+    {
+      "path": "sdk/ontology/actions/syncIscoStandardCatalog.ts",
+      "sha256": "19ea28030db485c1e73a59afcab324f1b3c2cd9f2ece5cb73371e744ec045bb0"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "a62512a4f30e3bfbff2b33a49ee198e36aca0e0fda0151f4668fa9eaeed7bf74"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "765214e4f266267bf0ac2e824cf0d92f67795ed303d6198ddd2611cfd87cebd2"
+    },
+    {
+      "path": "sdk/ontology/objects/IscocatalogBoundaryDeclaration.ts",
+      "sha256": "297cd76e4aa4b5a095cc8b147416a7ff3a78f0824c396b855343a5bbb06ceb0b"
+    },
+    {
+      "path": "sdk/ontology/objects/IscomigrationRecord.ts",
+      "sha256": "58a21eb3c1290a473c91438fd4c0cd6ddf7285afb176574a9c64b7549d5b640a"
+    },
+    {
+      "path": "sdk/ontology/objects/IscooccupationalNode.ts",
+      "sha256": "487546d2e9099f8c478409108e5925d405f693f6c10c28ce50a56abb86d8468a"
+    },
+    {
+      "path": "sdk/ontology/objects/IscooperationalBlueprint.ts",
+      "sha256": "1fef97653abc9ee8e4b2012afc89c9b7aaedd59e01ff0f49db31d827503af961"
+    },
+    {
+      "path": "sdk/ontology/objects/IscostandardCatalog.ts",
+      "sha256": "cde5a38320d67f932544c23ed8100b788137018975f2866c8417cf5bef35c038"
+    },
+    {
+      "path": "sdk/ontology/objects/IscoworkforceCoordination.ts",
+      "sha256": "130cbc300710110cee221f0dc3aac642eb9e28d7e00b3e2b76c771c8f7528938"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
