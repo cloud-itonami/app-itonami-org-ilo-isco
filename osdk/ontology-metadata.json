@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-isco-operational-blueprint": {
       "apiName": "activate-isco-operational-blueprint",
-      "description": "Transition an operational blueprint from draft to active status, linking it to its corresponding ISCO occupational node.",
+      "description": "Activates an operational blueprint by setting executionMode to VALIDATE_AND_EXECUTE and recording the activation timestamp.",
       "displayName": "Activate ISCO Operational Blueprint",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "activatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ActivatedAt",
+          "required": true,
+          "typeClasses": []
+        },
         "blueprintCode": {
           "dataType": {
             "type": "string"
@@ -20,12 +29,12 @@
           "required": true,
           "typeClasses": []
         },
-        "complexityScore": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ComplexityScore",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -118,40 +127,31 @@
             }
           }
         },
-        "lastModifiedAt": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastModifiedAt",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "linkedIscoCode": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LinkedIscoCode",
-          "required": true,
-          "typeClasses": []
-        },
-        "operationalScope": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "OperationalScope",
-          "required": true,
-          "typeClasses": []
-        },
-        "status": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Status",
+          "displayName": "RepositoryAnchorId",
           "required": false,
+          "typeClasses": []
+        },
+        "statusLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StatusLabel",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -178,7 +178,7 @@
     },
     "promote-isco-occupational-node": {
       "apiName": "promote-isco-occupational-node",
-      "description": "Promote an occupational node from draft to active status within the ISCO-08 hierarchy, validating parent-child relationships.",
+      "description": "Promotes an occupational node into active governance within the ISCO-08 hierarchy, recording the promotion timestamp.",
       "displayName": "Promote ISCO Occupational Node",
       "operations": [
         {
@@ -187,6 +187,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -285,15 +294,6 @@
           "required": false,
           "typeClasses": []
         },
-        "isUnitGroup": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsUnitGroup",
-          "required": false,
-          "typeClasses": []
-        },
         "iscoCode": {
           "dataType": {
             "type": "string"
@@ -303,31 +303,49 @@
           "required": true,
           "typeClasses": []
         },
-        "iscoTitle": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "IscoTitle",
-          "required": true,
-          "typeClasses": []
-        },
-        "iscoTitleJa": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "IscoTitleJa",
-          "required": true,
-          "typeClasses": []
-        },
-        "parentCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ParentCode",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "promotedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "PromotedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "titleEn": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TitleEn",
+          "required": true,
+          "typeClasses": []
+        },
+        "titleJa": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TitleJa",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -354,7 +372,7 @@
     },
     "register-isco-migration-record": {
       "apiName": "register-isco-migration-record",
-      "description": "Register a new migration provenance record for ISCO artifacts migrated from an upstream repository.",
+      "description": "Registers a new migration event between catalog boundaries and repositories for occupational data tracking.",
       "displayName": "Register ISCO Migration Record",
       "operations": [
         {
@@ -363,6 +381,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -417,15 +444,6 @@
             }
           }
         },
-        "fileCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "FileCount",
-          "required": false,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -461,22 +479,49 @@
             }
           }
         },
-        "hasSubsequentChanges": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "HasSubsequentChanges",
-          "required": false,
-          "typeClasses": []
-        },
-        "migrationDate": {
+        "migratedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "MigrationDate",
+          "displayName": "MigratedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "migrationStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MigrationStatus",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "recordCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RecordCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "sourceRepo": {
@@ -488,22 +533,13 @@
           "required": true,
           "typeClasses": []
         },
-        "sourceRevision": {
+        "targetRepo": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceRevision",
+          "displayName": "TargetRepo",
           "required": true,
-          "typeClasses": []
-        },
-        "totalSizeBytes": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "TotalSizeBytes",
-          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -530,7 +566,7 @@
     },
     "resolve-catalog-boundary-declaration": {
       "apiName": "resolve-catalog-boundary-declaration",
-      "description": "Mark a catalog boundary declaration as resolved, recording the final decision on catalog placement between repositories.",
+      "description": "Marks a boundary declaration as resolved when the catalog ownership conflict between repositories has been adjudicated.",
       "displayName": "Resolve Catalog Boundary Declaration",
       "operations": [
         {
@@ -539,6 +575,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -548,13 +593,22 @@
           "required": true,
           "typeClasses": []
         },
-        "declarationDate": {
+        "declarationType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DeclarationType",
+          "required": true,
+          "typeClasses": []
+        },
+        "declaredAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "DeclarationDate",
-          "required": true,
+          "displayName": "DeclaredAt",
+          "required": false,
           "typeClasses": []
         },
         "declaringRepo": {
@@ -646,21 +700,30 @@
             }
           }
         },
-        "isResolved": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsResolved",
-          "required": false,
-          "typeClasses": []
-        },
-        "resolutionNote": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ResolutionNote",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "resolved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Resolved",
           "required": false,
           "typeClasses": []
         },
@@ -697,7 +760,7 @@
     },
     "review-isco-workforce-coordination": {
       "apiName": "review-isco-workforce-coordination",
-      "description": "Perform a periodic review of workforce coordination activities, updating the lastReviewedAt timestamp and active occupation counts.",
+      "description": "Advances the review status of a workforce coordination record through the approval pipeline.",
       "displayName": "Review ISCO Workforce Coordination",
       "operations": [
         {
@@ -706,13 +769,22 @@
         }
       ],
       "parameters": {
-        "activeOccupationCount": {
+        "alignmentScore": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
-          "displayName": "ActiveOccupationCount",
-          "required": true,
+          "displayName": "AlignmentScore",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "coordinationScope": {
@@ -724,12 +796,12 @@
           "required": true,
           "typeClasses": []
         },
-        "coordinatorName": {
+        "coordinatorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CoordinatorName",
+          "displayName": "CoordinatorId",
           "required": true,
           "typeClasses": []
         },
@@ -822,21 +894,39 @@
             }
           }
         },
-        "lastReviewedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastReviewedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "reviewCadence": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewCadence",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "reviewedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ReviewedAt",
           "required": false,
           "typeClasses": []
         },
@@ -864,7 +954,7 @@
     },
     "sync-isco-standard-catalog": {
       "apiName": "sync-isco-standard-catalog",
-      "description": "Synchronize the ISCO-08 standard catalog from the authoritative ILO source, updating node counts and revision metadata.",
+      "description": "Triggers synchronization of the ISCO-08 standard catalog metadata with the upstream ILO source, updating lastSyncedAt.",
       "displayName": "Sync ISCO Standard Catalog",
       "operations": [
         {
@@ -873,12 +963,30 @@
         }
       ],
       "parameters": {
-        "catalogRevision": {
+        "boundaryDeclared": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "BoundaryDeclared",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CatalogRevision",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "catalogVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CatalogVersion",
           "required": true,
           "typeClasses": []
         },
@@ -971,24 +1079,6 @@
             }
           }
         },
-        "isAuthoritative": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsAuthoritative",
-          "required": false,
-          "typeClasses": []
-        },
-        "issuingBody": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "IssuingBody",
-          "required": true,
-          "typeClasses": []
-        },
         "lastSyncedAt": {
           "dataType": {
             "type": "timestamp"
@@ -1007,12 +1097,30 @@
           "required": false,
           "typeClasses": []
         },
-        "standardCode": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "StandardCode",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceOrigin": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceOrigin",
           "required": true,
           "typeClasses": []
         },
@@ -1041,117 +1149,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-org-ilo-isco under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "IscocatalogBoundaryDeclaration": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1160,10 +1260,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "declaredCatalogs",
+          "apiName": "migrationRecord",
+          "cardinality": "ONE",
+          "displayName": "migrationRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.IscomigrationRecord.migration-bridges-repos.IscocatalogBoundaryDeclaration",
+          "objectTypeApiName": "IscomigrationRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "resolvedCatalogs",
           "cardinality": "MANY",
-          "displayName": "declaredCatalogs",
-          "linkTypeRid": "ri.IscocatalogBoundaryDeclaration.boundary-declaration-points-to-catalog.IscostandardCatalog",
+          "displayName": "resolvedCatalogs",
+          "linkTypeRid": "ri.IscocatalogBoundaryDeclaration.declaration-resolves-catalog.IscostandardCatalog",
           "objectTypeApiName": "IscostandardCatalog",
           "status": "ACTIVE"
         }
@@ -1172,7 +1281,7 @@
         "aliases": [],
         "apiName": "IscocatalogBoundaryDeclaration",
         "datasources": [],
-        "description": "A formal declaration artifact that asserts which repository holds the authoritative ISCO-08 catalog boundary, used to resolve catalog placement disputes.",
+        "description": "A formal declaration artifact that establishes or resolves the boundary between catalog ownership and catalog consumption.",
         "displayName": "ISCO Catalog Boundary Declaration",
         "icon": {
           "color": "#2D72D2",
@@ -1182,6 +1291,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IscocatalogBoundaryDeclaration.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1194,12 +1315,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "declarationDate": {
+          "declarationType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DeclarationType",
+            "rid": "ri.IscocatalogBoundaryDeclaration.declarationType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "declaredAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "DeclarationDate",
-            "rid": "ri.IscocatalogBoundaryDeclaration.declarationDate",
+            "displayName": "DeclaredAt",
+            "rid": "ri.IscocatalogBoundaryDeclaration.declaredAt",
             "status": {
               "type": "active"
             },
@@ -1266,24 +1399,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isResolved": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsResolved",
-            "rid": "ri.IscocatalogBoundaryDeclaration.isResolved",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IscocatalogBoundaryDeclaration.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "resolutionNote": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ResolutionNote",
-            "rid": "ri.IscocatalogBoundaryDeclaration.resolutionNote",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IscocatalogBoundaryDeclaration.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resolved": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Resolved",
+            "rid": "ri.IscocatalogBoundaryDeclaration.resolved",
             "status": {
               "type": "active"
             },
@@ -1336,7 +1481,7 @@
     "IscomigrationRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1345,11 +1490,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "migratedCatalogs",
+          "apiName": "boundaryDeclarations",
           "cardinality": "MANY",
-          "displayName": "migratedCatalogs",
-          "linkTypeRid": "ri.IscomigrationRecord.migration-record-covers-catalog.IscostandardCatalog",
-          "objectTypeApiName": "IscostandardCatalog",
+          "displayName": "boundaryDeclarations",
+          "linkTypeRid": "ri.IscomigrationRecord.migration-bridges-repos.IscocatalogBoundaryDeclaration",
+          "objectTypeApiName": "IscocatalogBoundaryDeclaration",
           "status": "ACTIVE"
         }
       ],
@@ -1357,7 +1502,7 @@
         "aliases": [],
         "apiName": "IscomigrationRecord",
         "datasources": [],
-        "description": "A record tracking the migration provenance of ISCO artifacts from upstream sources into the cloud-itonami ecosystem.",
+        "description": "Tracks migration events between catalog boundaries, repositories, and ontology versions for ISCO occupational data.",
         "displayName": "ISCO Migration Record",
         "icon": {
           "color": "#2D72D2",
@@ -1367,6 +1512,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IscomigrationRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1415,18 +1572,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fileCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "FileCount",
-            "rid": "ri.IscomigrationRecord.fileCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1439,24 +1584,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hasSubsequentChanges": {
+          "migratedAt": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "HasSubsequentChanges",
-            "rid": "ri.IscomigrationRecord.hasSubsequentChanges",
+            "displayName": "MigratedAt",
+            "rid": "ri.IscomigrationRecord.migratedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "migrationDate": {
+          "migrationStatus": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "MigrationDate",
-            "rid": "ri.IscomigrationRecord.migrationDate",
+            "displayName": "MigrationStatus",
+            "rid": "ri.IscomigrationRecord.migrationStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IscomigrationRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "recordCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RecordCount",
+            "rid": "ri.IscomigrationRecord.recordCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IscomigrationRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1475,24 +1656,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceRevision": {
+          "targetRepo": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceRevision",
-            "rid": "ri.IscomigrationRecord.sourceRevision",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "totalSizeBytes": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "TotalSizeBytes",
-            "rid": "ri.IscomigrationRecord.totalSizeBytes",
+            "displayName": "TargetRepo",
+            "rid": "ri.IscomigrationRecord.targetRepo",
             "status": {
               "type": "active"
             },
@@ -1533,7 +1702,7 @@
     "IscooccupationalNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1542,11 +1711,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "containingCatalog",
+          "apiName": "parentCatalog",
           "cardinality": "ONE",
-          "displayName": "containingCatalog",
+          "displayName": "parentCatalog",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.IscostandardCatalog.catalog-contains-occupational-node.IscooccupationalNode",
+          "linkTypeRid": "ri.IscostandardCatalog.catalog-contains-node.IscooccupationalNode",
           "objectTypeApiName": "IscostandardCatalog",
           "status": "ACTIVE"
         },
@@ -1554,7 +1723,7 @@
           "apiName": "operationalBlueprints",
           "cardinality": "MANY",
           "displayName": "operationalBlueprints",
-          "linkTypeRid": "ri.IscooccupationalNode.occupational-node-has-blueprint.IscooperationalBlueprint",
+          "linkTypeRid": "ri.IscooccupationalNode.node-mapped-to-blueprint.IscooperationalBlueprint",
           "objectTypeApiName": "IscooperationalBlueprint",
           "status": "ACTIVE"
         }
@@ -1563,7 +1732,7 @@
         "aliases": [],
         "apiName": "IscooccupationalNode",
         "datasources": [],
-        "description": "A single occupational node within the ISCO-08 classification tree, representing a major group, sub-major group, minor group, or unit group.",
+        "description": "A single occupational node within the ISCO-08 classification tree, representing a major group, sub-major group, or detailed occupation.",
         "displayName": "ISCO Occupational Node",
         "icon": {
           "color": "#2D72D2",
@@ -1573,6 +1742,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IscooccupationalNode.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1645,18 +1826,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isUnitGroup": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsUnitGroup",
-            "rid": "ri.IscooccupationalNode.isUnitGroup",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "iscoCode": {
             "dataType": {
               "type": "string"
@@ -1669,36 +1838,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "iscoTitle": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "IscoTitle",
-            "rid": "ri.IscooccupationalNode.iscoTitle",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IscooccupationalNode.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "iscoTitleJa": {
+          "promotedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "IscoTitleJa",
-            "rid": "ri.IscooccupationalNode.iscoTitleJa",
+            "displayName": "PromotedAt",
+            "rid": "ri.IscooccupationalNode.promotedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "parentCode": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ParentCode",
-            "rid": "ri.IscooccupationalNode.parentCode",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IscooccupationalNode.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "titleEn": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TitleEn",
+            "rid": "ri.IscooccupationalNode.titleEn",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "titleJa": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TitleJa",
+            "rid": "ri.IscooccupationalNode.titleJa",
             "status": {
               "type": "active"
             },
@@ -1739,7 +1932,7 @@
     "IscooperationalBlueprint": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1748,20 +1941,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "linkedOccupationalNode",
+          "apiName": "mappedNode",
           "cardinality": "ONE",
-          "displayName": "linkedOccupationalNode",
+          "displayName": "mappedNode",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.IscooccupationalNode.occupational-node-has-blueprint.IscooperationalBlueprint",
+          "linkTypeRid": "ri.IscooccupationalNode.node-mapped-to-blueprint.IscooperationalBlueprint",
           "objectTypeApiName": "IscooccupationalNode",
           "status": "ACTIVE"
         },
         {
-          "apiName": "coordinatingWorkforce",
+          "apiName": "coordinatingRecord",
           "cardinality": "ONE",
-          "displayName": "coordinatingWorkforce",
+          "displayName": "coordinatingRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.IscoworkforceCoordination.workforce-coordination-manages-blueprints.IscooperationalBlueprint",
+          "linkTypeRid": "ri.IscoworkforceCoordination.coordination-covers-blueprint.IscooperationalBlueprint",
           "objectTypeApiName": "IscoworkforceCoordination",
           "status": "ACTIVE"
         }
@@ -1770,7 +1963,7 @@
         "aliases": [],
         "apiName": "IscooperationalBlueprint",
         "datasources": [],
-        "description": "An operational blueprint artifact tied to a specific ISCO occupational code, used for workforce planning and role definition within the cloud-itonami platform.",
+        "description": "An operational blueprint artifact that maps ISCO occupational nodes to concrete workforce execution plans within cloud-itonami.",
         "displayName": "ISCO Operational Blueprint",
         "icon": {
           "color": "#2D72D2",
@@ -1780,6 +1973,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "activatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ActivatedAt",
+            "rid": "ri.IscooperationalBlueprint.activatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "blueprintCode": {
             "dataType": {
               "type": "string"
@@ -1792,12 +1997,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "complexityScore": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ComplexityScore",
-            "rid": "ri.IscooperationalBlueprint.complexityScore",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IscooperationalBlueprint.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1864,48 +2069,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastModifiedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastModifiedAt",
-            "rid": "ri.IscooperationalBlueprint.lastModifiedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IscooperationalBlueprint.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "linkedIscoCode": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LinkedIscoCode",
-            "rid": "ri.IscooperationalBlueprint.linkedIscoCode",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IscooperationalBlueprint.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "operationalScope": {
+          "statusLabel": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OperationalScope",
-            "rid": "ri.IscooperationalBlueprint.operationalScope",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "status": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Status",
-            "rid": "ri.IscooperationalBlueprint.status",
+            "displayName": "StatusLabel",
+            "rid": "ri.IscooperationalBlueprint.statusLabel",
             "status": {
               "type": "active"
             },
@@ -1946,7 +2139,7 @@
     "IscostandardCatalog": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1958,7 +2151,7 @@
           "apiName": "occupationalNodes",
           "cardinality": "MANY",
           "displayName": "occupationalNodes",
-          "linkTypeRid": "ri.IscostandardCatalog.catalog-contains-occupational-node.IscooccupationalNode",
+          "linkTypeRid": "ri.IscostandardCatalog.catalog-contains-node.IscooccupationalNode",
           "objectTypeApiName": "IscooccupationalNode",
           "status": "ACTIVE"
         },
@@ -1967,17 +2160,26 @@
           "cardinality": "ONE",
           "displayName": "declaringDeclaration",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.IscocatalogBoundaryDeclaration.boundary-declaration-points-to-catalog.IscostandardCatalog",
+          "linkTypeRid": "ri.IscocatalogBoundaryDeclaration.declaration-resolves-catalog.IscostandardCatalog",
           "objectTypeApiName": "IscocatalogBoundaryDeclaration",
           "status": "ACTIVE"
         },
         {
-          "apiName": "migrationRecords",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "migrationRecords",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.IscomigrationRecord.migration-record-covers-catalog.IscostandardCatalog",
-          "objectTypeApiName": "IscomigrationRecord",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.isco-occupational-governance-to-repository-anchor.IscostandardCatalog",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.isco-occupational-governance-to-canonical-parent.IscostandardCatalog",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1985,8 +2187,8 @@
         "aliases": [],
         "apiName": "IscostandardCatalog",
         "datasources": [],
-        "description": "The authoritative catalog boundary for the ILO ISCO-08 occupational classification standard, representing the canonical source of occupational codes and titles.",
-        "displayName": "ISCO-08 Standard Catalog",
+        "description": "Represents the ILO ISCO-08 occupational classification standard boundary declaration and catalog provenance metadata.",
+        "displayName": "ISCO Standard Catalog",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1995,12 +2197,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "catalogRevision": {
+          "boundaryDeclared": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "BoundaryDeclared",
+            "rid": "ri.IscostandardCatalog.boundaryDeclared",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CatalogRevision",
-            "rid": "ri.IscostandardCatalog.catalogRevision",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IscostandardCatalog.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "catalogVersion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CatalogVersion",
+            "rid": "ri.IscostandardCatalog.catalogVersion",
             "status": {
               "type": "active"
             },
@@ -2067,30 +2293,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAuthoritative": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsAuthoritative",
-            "rid": "ri.IscostandardCatalog.isAuthoritative",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "issuingBody": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "IssuingBody",
-            "rid": "ri.IscostandardCatalog.issuingBody",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "lastSyncedAt": {
             "dataType": {
               "type": "timestamp"
@@ -2115,12 +2317,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "standardCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StandardCode",
-            "rid": "ri.IscostandardCatalog.standardCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IscostandardCatalog.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IscostandardCatalog.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceOrigin": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceOrigin",
+            "rid": "ri.IscostandardCatalog.sourceOrigin",
             "status": {
               "type": "active"
             },
@@ -2161,7 +2387,7 @@
     "IscoworkforceCoordination": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2170,10 +2396,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "managedBlueprints",
+          "apiName": "coordinatedBlueprints",
           "cardinality": "MANY",
-          "displayName": "managedBlueprints",
-          "linkTypeRid": "ri.IscoworkforceCoordination.workforce-coordination-manages-blueprints.IscooperationalBlueprint",
+          "displayName": "coordinatedBlueprints",
+          "linkTypeRid": "ri.IscoworkforceCoordination.coordination-covers-blueprint.IscooperationalBlueprint",
           "objectTypeApiName": "IscooperationalBlueprint",
           "status": "ACTIVE"
         }
@@ -2182,7 +2408,7 @@
         "aliases": [],
         "apiName": "IscoworkforceCoordination",
         "datasources": [],
-        "description": "A coordination artifact linking ISCO occupational data to workforce planning activities within the cloud-itonami organization.",
+        "description": "Coordinates workforce alignment across occupational nodes, blueprints, and migration records within the cloud-itonami platform.",
         "displayName": "ISCO Workforce Coordination",
         "icon": {
           "color": "#2D72D2",
@@ -2192,12 +2418,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "activeOccupationCount": {
+          "alignmentScore": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
-            "displayName": "ActiveOccupationCount",
-            "rid": "ri.IscoworkforceCoordination.activeOccupationCount",
+            "displayName": "AlignmentScore",
+            "rid": "ri.IscoworkforceCoordination.alignmentScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IscoworkforceCoordination.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2216,12 +2454,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "coordinatorName": {
+          "coordinatorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CoordinatorName",
-            "rid": "ri.IscoworkforceCoordination.coordinatorName",
+            "displayName": "CoordinatorId",
+            "rid": "ri.IscoworkforceCoordination.coordinatorId",
             "status": {
               "type": "active"
             },
@@ -2288,24 +2526,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastReviewedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastReviewedAt",
-            "rid": "ri.IscoworkforceCoordination.lastReviewedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IscoworkforceCoordination.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewCadence": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReviewCadence",
-            "rid": "ri.IscoworkforceCoordination.reviewCadence",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IscoworkforceCoordination.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewStatus",
+            "rid": "ri.IscoworkforceCoordination.reviewStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ReviewedAt",
+            "rid": "ri.IscoworkforceCoordination.reviewedAt",
             "status": {
               "type": "active"
             },
@@ -2342,54 +2604,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "iscoOccupationalGovernanceGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "iscoOccupationalGovernanceGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.isco-occupational-governance-to-repository-anchor.IscostandardCatalog",
+          "objectTypeApiName": "IscostandardCatalog",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "iscoOccupationalGovernanceDomainItems",
+          "cardinality": "MANY",
+          "displayName": "iscoOccupationalGovernanceDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.isco-occupational-governance-to-canonical-parent.IscostandardCatalog",
+          "objectTypeApiName": "IscostandardCatalog",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiOrgIloIsco",
-    "description": "Ontology for the ILO ISCO-08 occupational classification standard boundary, covering the source-standard catalog, occupational nodes, and workforce coordination artifacts within the cloud-itonami ecos",
-    "displayName": "ILO ISCO-08 Occupational Classification Boundary",
+    "description": "Ontology governing the ILO ISCO-08 occupational classification boundary, catalog provenance, and workforce coordination artifacts for the cloud-itonami platform.",
+    "displayName": "ISCO Occupational Governance",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-org-ilo-isco-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

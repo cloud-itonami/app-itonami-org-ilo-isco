@@ -11,8 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace syncIscoStandardCatalog {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    catalogRevision: {
-      displayName: 'CatalogRevision';
+    boundaryDeclared: {
+      displayName: 'BoundaryDeclared';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    catalogVersion: {
+      displayName: 'CatalogVersion';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,18 +59,6 @@ export namespace syncIscoStandardCatalog {
       nullable: false;
       type: 'string';
     };
-    isAuthoritative: {
-      displayName: 'IsAuthoritative';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    issuingBody: {
-      displayName: 'IssuingBody';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     lastSyncedAt: {
       displayName: 'LastSyncedAt';
       multiplicity: false;
@@ -71,8 +71,20 @@ export namespace syncIscoStandardCatalog {
       nullable: true;
       type: 'integer';
     };
-    standardCode: {
-      displayName: 'StandardCode';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceOrigin: {
+      displayName: 'SourceOrigin';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,10 +104,14 @@ export namespace syncIscoStandardCatalog {
   };
 
   /**
-   * Synchronize the ISCO-08 standard catalog from the authoritative ILO source, updating node counts and revision metadata.
+   * Triggers synchronization of the ISCO-08 standard catalog metadata with the upstream ILO source, updating lastSyncedAt.
    */
   export interface Params {
-    readonly catalogRevision: ActionParam.PrimitiveType<'string'>;
+    readonly boundaryDeclared: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly catalogVersion: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,15 +123,15 @@ export namespace syncIscoStandardCatalog {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAuthoritative?: ActionParam.PrimitiveType<'boolean'> | null;
-
-    readonly issuingBody: ActionParam.PrimitiveType<'string'>;
-
     readonly lastSyncedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly nodeCount?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly standardCode: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceOrigin: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace syncIscoStandardCatalog {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Synchronize the ISCO-08 standard catalog from the authoritative ILO source, updating node counts and revision metadata.
+     * Triggers synchronization of the ISCO-08 standard catalog metadata with the upstream ILO source, updating lastSyncedAt.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: syncIscoStandardCatalog.Params,
@@ -140,30 +156,32 @@ export namespace syncIscoStandardCatalog {
 }
 
 /**
- * Synchronize the ISCO-08 standard catalog from the authoritative ILO source, updating node counts and revision metadata.
+ * Triggers synchronization of the ISCO-08 standard catalog metadata with the upstream ILO source, updating lastSyncedAt.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} catalogRevision
+ * @param {ActionParam.PrimitiveType<"boolean">} boundaryDeclared
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} catalogVersion
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isAuthoritative]
- * @param {ActionParam.PrimitiveType<"string">} issuingBody
  * @param {ActionParam.PrimitiveType<"timestamp">} [lastSyncedAt]
  * @param {ActionParam.PrimitiveType<"integer">} [nodeCount]
- * @param {ActionParam.PrimitiveType<"string">} standardCode
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceOrigin
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface syncIscoStandardCatalog extends ActionDefinition<syncIscoStandardCatalog.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'syncIscoStandardCatalog';
-    description: 'Synchronize the ISCO-08 standard catalog from the authoritative ILO source, updating node counts and revision metadata.';
+    description: 'Triggers synchronization of the ISCO-08 standard catalog metadata with the upstream ILO source, updating lastSyncedAt.';
     displayName: 'Sync ISCO Standard Catalog';
     modifiedEntities: {
       IscostandardCatalog: {

@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,75 +34,118 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-org-ilo-isco under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objIscostandardCatalog = defineObject({
   apiName: "IscostandardCatalog",
-  displayName: "ISCO-08 Standard Catalog",
-  pluralDisplayName: "ISCO-08 Standard Catalogs",
-  description: "The authoritative catalog boundary for the ILO ISCO-08 occupational classification standard, representing the canonical source of occupational codes and titles.",
+  displayName: "ISCO Standard Catalog",
+  pluralDisplayName: "ISCO Standard Catalogs",
+  description: "Represents the ILO ISCO-08 occupational classification standard boundary declaration and catalog provenance metadata.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    standardCode: str(),
-    issuingBody: str(),
-    catalogRevision: str(),
+    catalogVersion: str(),
+    sourceOrigin: str(),
+    boundaryDeclared: bool(),
     nodeCount: int(),
     lastSyncedAt: ts(),
-    isAuthoritative: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,22 +155,24 @@ export const objIscooccupationalNode = defineObject({
   apiName: "IscooccupationalNode",
   displayName: "ISCO Occupational Node",
   pluralDisplayName: "ISCO Occupational Nodes",
-  description: "A single occupational node within the ISCO-08 classification tree, representing a major group, sub-major group, minor group, or unit group.",
+  description: "A single occupational node within the ISCO-08 classification tree, representing a major group, sub-major group, or detailed occupation.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     iscoCode: str(),
-    iscoTitle: str(),
-    iscoTitleJa: str(),
+    titleEn: str(),
+    titleJa: str(),
     hierarchyLevel: int(),
-    parentCode: str(),
-    isUnitGroup: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    promotedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -134,46 +182,22 @@ export const objIscooperationalBlueprint = defineObject({
   apiName: "IscooperationalBlueprint",
   displayName: "ISCO Operational Blueprint",
   pluralDisplayName: "ISCO Operational Blueprints",
-  description: "An operational blueprint artifact tied to a specific ISCO occupational code, used for workforce planning and role definition within the cloud-itonami platform.",
+  description: "An operational blueprint artifact that maps ISCO occupational nodes to concrete workforce execution plans within cloud-itonami.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     blueprintCode: str(),
-    linkedIscoCode: str(),
-    operationalScope: str(),
-    status: str(),
-    complexityScore: dbl(),
-    lastModifiedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objIscocatalogBoundaryDeclaration = defineObject({
-  apiName: "IscocatalogBoundaryDeclaration",
-  displayName: "ISCO Catalog Boundary Declaration",
-  pluralDisplayName: "ISCO Catalog Boundary Declarations",
-  description: "A formal declaration artifact that asserts which repository holds the authoritative ISCO-08 catalog boundary, used to resolve catalog placement disputes.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    declaringRepo: str(),
-    targetRepo: str(),
-    declarationDate: ts(),
-    isResolved: bool(),
-    resolutionNote: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    activatedAt: ts(),
+    statusLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -183,22 +207,51 @@ export const objIscomigrationRecord = defineObject({
   apiName: "IscomigrationRecord",
   displayName: "ISCO Migration Record",
   pluralDisplayName: "ISCO Migration Records",
-  description: "A record tracking the migration provenance of ISCO artifacts from upstream sources into the cloud-itonami ecosystem.",
+  description: "Tracks migration events between catalog boundaries, repositories, and ontology versions for ISCO occupational data.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     sourceRepo: str(),
-    sourceRevision: str(),
-    migrationDate: ts(),
-    fileCount: int(),
-    totalSizeBytes: int(),
-    hasSubsequentChanges: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    targetRepo: str(),
+    migrationStatus: str(),
+    recordCount: int(),
+    migratedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objIscocatalogBoundaryDeclaration = defineObject({
+  apiName: "IscocatalogBoundaryDeclaration",
+  displayName: "ISCO Catalog Boundary Declaration",
+  pluralDisplayName: "ISCO Catalog Boundary Declarations",
+  description: "A formal declaration artifact that establishes or resolves the boundary between catalog ownership and catalog consumption.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    declaringRepo: str(),
+    targetRepo: str(),
+    declarationType: str(),
+    resolved: bool(),
+    declaredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -208,28 +261,31 @@ export const objIscoworkforceCoordination = defineObject({
   apiName: "IscoworkforceCoordination",
   displayName: "ISCO Workforce Coordination",
   pluralDisplayName: "ISCO Workforce Coordinations",
-  description: "A coordination artifact linking ISCO occupational data to workforce planning activities within the cloud-itonami organization.",
+  description: "Coordinates workforce alignment across occupational nodes, blueprints, and migration records within the cloud-itonami platform.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     coordinationScope: str(),
-    coordinatorName: str(),
-    activeOccupationCount: int(),
-    reviewCadence: str(),
-    lastReviewedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    reviewStatus: str(),
+    coordinatorId: str(),
+    alignmentScore: dbl(),
+    reviewedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkCatalogContainsOccupationalNode = defineLink({
-  apiName: "catalogContainsOccupationalNode",
+export const linkCatalogContainsNode = defineLink({
+  apiName: "catalogContainsNode",
   one: {
     object: objIscostandardCatalog,
     metadata: {
@@ -242,17 +298,17 @@ export const linkCatalogContainsOccupationalNode = defineLink({
   toMany: {
     object: objIscooccupationalNode,
     metadata: {
-      apiName: "containingCatalog",
-      displayName: "containingCatalog",
-      pluralDisplayName: "containingCatalog",
+      apiName: "parentCatalog",
+      displayName: "parentCatalog",
+      pluralDisplayName: "parentCatalog",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkOccupationalNodeHasBlueprint = defineLink({
-  apiName: "occupationalNodeHasBlueprint",
+export const linkNodeMappedToBlueprint = defineLink({
+  apiName: "nodeMappedToBlueprint",
   one: {
     object: objIscooccupationalNode,
     metadata: {
@@ -265,23 +321,69 @@ export const linkOccupationalNodeHasBlueprint = defineLink({
   toMany: {
     object: objIscooperationalBlueprint,
     metadata: {
-      apiName: "linkedOccupationalNode",
-      displayName: "linkedOccupationalNode",
-      pluralDisplayName: "linkedOccupationalNode",
+      apiName: "mappedNode",
+      displayName: "mappedNode",
+      pluralDisplayName: "mappedNode",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkBoundaryDeclarationPointsToCatalog = defineLink({
-  apiName: "boundaryDeclarationPointsToCatalog",
+export const linkMigrationBridgesRepos = defineLink({
+  apiName: "migrationBridgesRepos",
+  one: {
+    object: objIscomigrationRecord,
+    metadata: {
+      apiName: "boundaryDeclarations",
+      displayName: "boundaryDeclarations",
+      pluralDisplayName: "boundaryDeclarations",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objIscocatalogBoundaryDeclaration,
+    metadata: {
+      apiName: "migrationRecord",
+      displayName: "migrationRecord",
+      pluralDisplayName: "migrationRecord",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkCoordinationCoversBlueprint = defineLink({
+  apiName: "coordinationCoversBlueprint",
+  one: {
+    object: objIscoworkforceCoordination,
+    metadata: {
+      apiName: "coordinatedBlueprints",
+      displayName: "coordinatedBlueprints",
+      pluralDisplayName: "coordinatedBlueprints",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objIscooperationalBlueprint,
+    metadata: {
+      apiName: "coordinatingRecord",
+      displayName: "coordinatingRecord",
+      pluralDisplayName: "coordinatingRecord",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkDeclarationResolvesCatalog = defineLink({
+  apiName: "declarationResolvesCatalog",
   one: {
     object: objIscocatalogBoundaryDeclaration,
     metadata: {
-      apiName: "declaredCatalogs",
-      displayName: "declaredCatalogs",
-      pluralDisplayName: "declaredCatalogs",
+      apiName: "resolvedCatalogs",
+      displayName: "resolvedCatalogs",
+      pluralDisplayName: "resolvedCatalogs",
       visibility: "NORMAL",
     },
   },
@@ -297,63 +399,63 @@ export const linkBoundaryDeclarationPointsToCatalog = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkMigrationRecordCoversCatalog = defineLink({
-  apiName: "migrationRecordCoversCatalog",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "iscoOccupationalGovernanceToRepositoryAnchor",
   one: {
-    object: objIscomigrationRecord,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "migratedCatalogs",
-      displayName: "migratedCatalogs",
-      pluralDisplayName: "migratedCatalogs",
+      apiName: "iscoOccupationalGovernanceGovernedRecords",
+      displayName: "iscoOccupationalGovernanceGovernedRecords",
+      pluralDisplayName: "iscoOccupationalGovernanceGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objIscostandardCatalog,
     metadata: {
-      apiName: "migrationRecords",
-      displayName: "migrationRecords",
-      pluralDisplayName: "migrationRecords",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkWorkforceCoordinationManagesBlueprints = defineLink({
-  apiName: "workforceCoordinationManagesBlueprints",
+export const linkToCanonicalParent = defineLink({
+  apiName: "iscoOccupationalGovernanceToCanonicalParent",
   one: {
-    object: objIscoworkforceCoordination,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "managedBlueprints",
-      displayName: "managedBlueprints",
-      pluralDisplayName: "managedBlueprints",
+      apiName: "iscoOccupationalGovernanceDomainItems",
+      displayName: "iscoOccupationalGovernanceDomainItems",
+      pluralDisplayName: "iscoOccupationalGovernanceDomainItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objIscooperationalBlueprint,
+    object: objIscostandardCatalog,
     metadata: {
-      apiName: "coordinatingWorkforce",
-      displayName: "coordinatingWorkforce",
-      pluralDisplayName: "coordinatingWorkforce",
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
-export const actionSyncIscoStandardCatalog = defineCreateObjectAction({
-  objectType: objIscostandardCatalog,
-  apiName: "sync-isco-standard-catalog",
-  displayName: "Sync ISCO Standard Catalog",
-  description: "Synchronize the ISCO-08 standard catalog from the authoritative ILO source, updating node counts and revision metadata.",
+export const actionActivateIscoOperationalBlueprint = defineCreateObjectAction({
+  objectType: objIscooperationalBlueprint,
+  apiName: "activate-isco-operational-blueprint",
+  displayName: "Activate ISCO Operational Blueprint",
+  description: "Activates an operational blueprint by setting executionMode to VALIDATE_AND_EXECUTE and recording the activation timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    standardCode: reqStr(),
-    issuingBody: reqStr(),
-    catalogRevision: reqStr(),
+    blueprintCode: reqStr(),
+    activatedAt: reqTs(),
+    statusLabel: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -366,32 +468,13 @@ export const actionPromoteIscoOccupationalNode = defineCreateObjectAction({
   objectType: objIscooccupationalNode,
   apiName: "promote-isco-occupational-node",
   displayName: "Promote ISCO Occupational Node",
-  description: "Promote an occupational node from draft to active status within the ISCO-08 hierarchy, validating parent-child relationships.",
+  description: "Promotes an occupational node into active governance within the ISCO-08 hierarchy, recording the promotion timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     iscoCode: reqStr(),
-    iscoTitle: reqStr(),
-    iscoTitleJa: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionResolveCatalogBoundaryDeclaration = defineCreateObjectAction({
-  objectType: objIscocatalogBoundaryDeclaration,
-  apiName: "resolve-catalog-boundary-declaration",
-  displayName: "Resolve Catalog Boundary Declaration",
-  description: "Mark a catalog boundary declaration as resolved, recording the final decision on catalog placement between repositories.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    declaringRepo: reqStr(),
-    targetRepo: reqStr(),
-    declarationDate: reqTs(),
+    titleEn: reqStr(),
+    titleJa: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -404,13 +487,13 @@ export const actionRegisterIscoMigrationRecord = defineCreateObjectAction({
   objectType: objIscomigrationRecord,
   apiName: "register-isco-migration-record",
   displayName: "Register ISCO Migration Record",
-  description: "Register a new migration provenance record for ISCO artifacts migrated from an upstream repository.",
+  description: "Registers a new migration event between catalog boundaries and repositories for occupational data tracking.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     sourceRepo: reqStr(),
-    sourceRevision: reqStr(),
-    migrationDate: reqTs(),
+    targetRepo: reqStr(),
+    migrationStatus: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -419,17 +502,17 @@ export const actionRegisterIscoMigrationRecord = defineCreateObjectAction({
   },
 });
 
-export const actionActivateIscoOperationalBlueprint = defineCreateObjectAction({
-  objectType: objIscooperationalBlueprint,
-  apiName: "activate-isco-operational-blueprint",
-  displayName: "Activate ISCO Operational Blueprint",
-  description: "Transition an operational blueprint from draft to active status, linking it to its corresponding ISCO occupational node.",
+export const actionResolveCatalogBoundaryDeclaration = defineCreateObjectAction({
+  objectType: objIscocatalogBoundaryDeclaration,
+  apiName: "resolve-catalog-boundary-declaration",
+  displayName: "Resolve Catalog Boundary Declaration",
+  description: "Marks a boundary declaration as resolved when the catalog ownership conflict between repositories has been adjudicated.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    blueprintCode: reqStr(),
-    linkedIscoCode: reqStr(),
-    operationalScope: reqStr(),
+    declaringRepo: reqStr(),
+    targetRepo: reqStr(),
+    declarationType: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -442,13 +525,32 @@ export const actionReviewIscoWorkforceCoordination = defineCreateObjectAction({
   objectType: objIscoworkforceCoordination,
   apiName: "review-isco-workforce-coordination",
   displayName: "Review ISCO Workforce Coordination",
-  description: "Perform a periodic review of workforce coordination activities, updating the lastReviewedAt timestamp and active occupation counts.",
+  description: "Advances the review status of a workforce coordination record through the approval pipeline.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     coordinationScope: reqStr(),
-    coordinatorName: reqStr(),
-    activeOccupationCount: reqInt(),
+    reviewStatus: reqStr(),
+    coordinatorId: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionSyncIscoStandardCatalog = defineCreateObjectAction({
+  objectType: objIscostandardCatalog,
+  apiName: "sync-isco-standard-catalog",
+  displayName: "Sync ISCO Standard Catalog",
+  description: "Triggers synchronization of the ISCO-08 standard catalog metadata with the upstream ILO source, updating lastSyncedAt.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    catalogVersion: reqStr(),
+    sourceOrigin: reqStr(),
+    boundaryDeclared: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

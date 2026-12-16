@@ -18,6 +18,7 @@ import type {
 
 export namespace IscooccupationalNode {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -25,19 +26,26 @@ export namespace IscooccupationalNode {
     | 'governanceStatus'
     | 'hierarchyLevel'
     | 'iscoCode'
-    | 'iscoTitle'
-    | 'iscoTitleJa'
-    | 'isUnitGroup'
-    | 'parentCode'
+    | 'ontologyVerificationState'
+    | 'promotedAt'
+    | 'repositoryAnchorId'
+    | 'titleEn'
+    | 'titleJa'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly containingCatalog: $SingleLinkAccessor<IscostandardCatalog>;
     readonly operationalBlueprints: IscooperationalBlueprint.ObjectSet;
+    readonly parentCatalog: $SingleLinkAccessor<IscostandardCatalog>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +91,33 @@ export namespace IscooccupationalNode {
     /**
      *   property status: active
      *
-     *   display name: 'IscoTitle'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly iscoTitle: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IscoTitleJa'
+     *   display name: 'PromotedAt'
      */
-    readonly iscoTitleJa: $PropType['string'] | undefined;
+    readonly promotedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsUnitGroup'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly isUnitGroup: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ParentCode'
+     *   display name: 'TitleEn'
      */
-    readonly parentCode: $PropType['string'] | undefined;
+    readonly titleEn: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TitleJa'
+     */
+    readonly titleJa: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +160,7 @@ export interface IscooccupationalNode extends $ObjectTypeDefinition {
     strictProps: IscooccupationalNode.StrictProps;
     requiredProps: 'entityId';
     apiName: 'IscooccupationalNode';
-    description: 'A single occupational node within the ISCO-08 classification tree, representing a major group, sub-major group, minor group, or unit group.';
+    description: 'A single occupational node within the ISCO-08 classification tree, representing a major group, sub-major group, or detailed occupation.';
     displayName: 'ISCO Occupational Node';
     icon: {
       type: 'blueprint';
@@ -155,19 +169,25 @@ export interface IscooccupationalNode extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      containingCatalog: $ObjectMetadata.Link<IscostandardCatalog, false>;
       operationalBlueprints: $ObjectMetadata.Link<IscooperationalBlueprint, true>;
+      parentCatalog: $ObjectMetadata.Link<IscostandardCatalog, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +233,33 @@ export interface IscooccupationalNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IscoTitle'
+       *   display name: 'OntologyVerificationState'
        */
-      iscoTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IscoTitleJa'
+       *   display name: 'PromotedAt'
        */
-      iscoTitleJa: $PropertyDef<'string', 'nullable', 'single'>;
+      promotedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsUnitGroup'
+       *   display name: 'RepositoryAnchorId'
        */
-      isUnitGroup: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ParentCode'
+       *   display name: 'TitleEn'
        */
-      parentCode: $PropertyDef<'string', 'nullable', 'single'>;
+      titleEn: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TitleJa'
+       */
+      titleJa: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

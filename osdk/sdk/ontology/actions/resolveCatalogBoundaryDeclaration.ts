@@ -11,16 +11,28 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace resolveCatalogBoundaryDeclaration {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    declarationDate: {
-      displayName: 'DeclarationDate';
+    declarationType: {
+      displayName: 'DeclarationType';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    declaredAt: {
+      displayName: 'DeclaredAt';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
     };
     declaringRepo: {
@@ -53,17 +65,23 @@ export namespace resolveCatalogBoundaryDeclaration {
       nullable: false;
       type: 'string';
     };
-    isResolved: {
-      displayName: 'IsResolved';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    resolutionNote: {
-      displayName: 'ResolutionNote';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    resolved: {
+      displayName: 'Resolved';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     targetRepo: {
       displayName: 'TargetRepo';
@@ -86,12 +104,16 @@ export namespace resolveCatalogBoundaryDeclaration {
   };
 
   /**
-   * Mark a catalog boundary declaration as resolved, recording the final decision on catalog placement between repositories.
+   * Marks a boundary declaration as resolved when the catalog ownership conflict between repositories has been adjudicated.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly declarationDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly declarationType: ActionParam.PrimitiveType<'string'>;
+
+    readonly declaredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly declaringRepo: ActionParam.PrimitiveType<'string'>;
 
@@ -103,9 +125,11 @@ export namespace resolveCatalogBoundaryDeclaration {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isResolved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly resolutionNote?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly resolved?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly targetRepo: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +141,7 @@ export namespace resolveCatalogBoundaryDeclaration {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a catalog boundary declaration as resolved, recording the final decision on catalog placement between repositories.
+     * Marks a boundary declaration as resolved when the catalog ownership conflict between repositories has been adjudicated.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: resolveCatalogBoundaryDeclaration.Params,
@@ -132,21 +156,24 @@ export namespace resolveCatalogBoundaryDeclaration {
 }
 
 /**
- * Mark a catalog boundary declaration as resolved, recording the final decision on catalog placement between repositories.
+ * Marks a boundary declaration as resolved when the catalog ownership conflict between repositories has been adjudicated.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} declarationDate
+ * @param {ActionParam.PrimitiveType<"string">} declarationType
+ * @param {ActionParam.PrimitiveType<"timestamp">} [declaredAt]
  * @param {ActionParam.PrimitiveType<"string">} declaringRepo
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isResolved]
- * @param {ActionParam.PrimitiveType<"string">} [resolutionNote]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [resolved]
  * @param {ActionParam.PrimitiveType<"string">} targetRepo
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +181,7 @@ export namespace resolveCatalogBoundaryDeclaration {
 export interface resolveCatalogBoundaryDeclaration extends ActionDefinition<resolveCatalogBoundaryDeclaration.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'resolveCatalogBoundaryDeclaration';
-    description: 'Mark a catalog boundary declaration as resolved, recording the final decision on catalog placement between repositories.';
+    description: 'Marks a boundary declaration as resolved when the catalog ownership conflict between repositories has been adjudicated.';
     displayName: 'Resolve Catalog Boundary Declaration';
     modifiedEntities: {
       IscocatalogBoundaryDeclaration: {
