@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerIscoMigrationRecord {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,29 +41,41 @@ export namespace registerIscoMigrationRecord {
       nullable: false;
       type: 'string';
     };
-    fileCount: {
-      displayName: 'FileCount';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    hasSubsequentChanges: {
-      displayName: 'HasSubsequentChanges';
+    migratedAt: {
+      displayName: 'MigratedAt';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'timestamp';
     };
-    migrationDate: {
-      displayName: 'MigrationDate';
+    migrationStatus: {
+      displayName: 'MigrationStatus';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    recordCount: {
+      displayName: 'RecordCount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     sourceRepo: {
       displayName: 'SourceRepo';
@@ -65,17 +83,11 @@ export namespace registerIscoMigrationRecord {
       nullable: false;
       type: 'string';
     };
-    sourceRevision: {
-      displayName: 'SourceRevision';
+    targetRepo: {
+      displayName: 'TargetRepo';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    totalSizeBytes: {
-      displayName: 'TotalSizeBytes';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,9 +104,11 @@ export namespace registerIscoMigrationRecord {
   };
 
   /**
-   * Register a new migration provenance record for ISCO artifacts migrated from an upstream repository.
+   * Registers a new migration event between catalog boundaries and repositories for occupational data tracking.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -103,19 +117,21 @@ export namespace registerIscoMigrationRecord {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fileCount?: ActionParam.PrimitiveType<'integer'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hasSubsequentChanges?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly migratedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly migrationDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly migrationStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly recordCount?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sourceRepo: ActionParam.PrimitiveType<'string'>;
 
-    readonly sourceRevision: ActionParam.PrimitiveType<'string'>;
-
-    readonly totalSizeBytes?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly targetRepo: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace registerIscoMigrationRecord {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new migration provenance record for ISCO artifacts migrated from an upstream repository.
+     * Registers a new migration event between catalog boundaries and repositories for occupational data tracking.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerIscoMigrationRecord.Params,
@@ -140,30 +156,32 @@ export namespace registerIscoMigrationRecord {
 }
 
 /**
- * Register a new migration provenance record for ISCO artifacts migrated from an upstream repository.
+ * Registers a new migration event between catalog boundaries and repositories for occupational data tracking.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} [fileCount]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [hasSubsequentChanges]
- * @param {ActionParam.PrimitiveType<"timestamp">} migrationDate
+ * @param {ActionParam.PrimitiveType<"timestamp">} [migratedAt]
+ * @param {ActionParam.PrimitiveType<"string">} migrationStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} [recordCount]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} sourceRepo
- * @param {ActionParam.PrimitiveType<"string">} sourceRevision
- * @param {ActionParam.PrimitiveType<"integer">} [totalSizeBytes]
+ * @param {ActionParam.PrimitiveType<"string">} targetRepo
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerIscoMigrationRecord extends ActionDefinition<registerIscoMigrationRecord.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerIscoMigrationRecord';
-    description: 'Register a new migration provenance record for ISCO artifacts migrated from an upstream repository.';
+    description: 'Registers a new migration event between catalog boundaries and repositories for occupational data tracking.';
     displayName: 'Register ISCO Migration Record';
     modifiedEntities: {
       IscomigrationRecord: {

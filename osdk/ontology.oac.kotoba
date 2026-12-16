@@ -2,121 +2,141 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.iloiscooccupationalclassification.ontology
+(ontology cloud.itonami.iscooccupationalgovernance.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-org-ilo-isco")
-  (:iri-base "https://itonami.cloud/ns/ilo-isco-occupational-classification#")
+  (:iri-base "https://itonami.cloud/ns/isco-occupational-governance#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :ilo-isco-occupational-classification/IscostandardCatalog
+  (class :isco-occupational-governance/IscostandardCatalog
     (:extends [:kotoba/Resource])
-    (:implements [:ilo-isco-occupational-classification/DomainGovernedArtifact])
-    (:primary-key :ilo-isco-occupational-classification/entityId)
-    (:required [:ilo-isco-occupational-classification/entityId :ilo-isco-occupational-classification/standardCode :ilo-isco-occupational-classification/issuingBody :ilo-isco-occupational-classification/catalogRevision :ilo-isco-occupational-classification/nodeCount :ilo-isco-occupational-classification/lastSyncedAt :ilo-isco-occupational-classification/isAuthoritative])
-    (:invariant "Exactly one ISCOStandardCatalog must be marked isAuthoritative=true at any point in time; the catalog boundary declaration must resolve to t")
-    (:meaning "Authoritative source boundary for the ILO ISCO-08 occupational classification standard"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :isco-occupational-governance/entityId)
+    (:required [:isco-occupational-governance/entityId :isco-occupational-governance/catalogVersion :isco-occupational-governance/sourceOrigin :isco-occupational-governance/boundaryDeclared :isco-occupational-governance/nodeCount :isco-occupational-governance/lastSyncedAt])
+    (:invariant "For any (declaringRepo, targetRepo) pair, at most one IscocatalogBoundaryDeclaration with resolved=false may exist.")
+    (:meaning "Enforces that exactly one catalog boundary declaration is active per repository pair at any given time."))
 
-  (class :ilo-isco-occupational-classification/IscooccupationalNode
+  (class :isco-occupational-governance/IscooccupationalNode
     (:extends [:kotoba/Resource])
-    (:implements [:ilo-isco-occupational-classification/DomainGovernedArtifact])
-    (:primary-key :ilo-isco-occupational-classification/entityId)
-    (:required [:ilo-isco-occupational-classification/entityId :ilo-isco-occupational-classification/iscoCode :ilo-isco-occupational-classification/iscoTitle :ilo-isco-occupational-classification/iscoTitleJa :ilo-isco-occupational-classification/hierarchyLevel :ilo-isco-occupational-classification/parentCode :ilo-isco-occupational-classification/isUnitGroup])
-    (:invariant "Every ISCOOccupationalNode with hierarchyLevel > 1 must have a parentCode that resolves to an existing ISCOOccupationalNode; no cycles are p")
-    (:meaning "Tree-structured hierarchy of occupational nodes from major group to unit group"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :isco-occupational-governance/entityId)
+    (:required [:isco-occupational-governance/entityId :isco-occupational-governance/iscoCode :isco-occupational-governance/titleEn :isco-occupational-governance/titleJa :isco-occupational-governance/hierarchyLevel :isco-occupational-governance/promotedAt])
+    (:invariant "An IscooccupationalNode with hierarchyLevel=3 must have a parent at hierarchyLevel=2, which must have a parent at hierarchyLevel=1.")
+    (:meaning "Guarantees that occupational nodes follow the ISCO-08 hierarchy depth constraints."))
 
-  (class :ilo-isco-occupational-classification/IscooperationalBlueprint
+  (class :isco-occupational-governance/IscooperationalBlueprint
     (:extends [:kotoba/Resource])
-    (:implements [:ilo-isco-occupational-classification/DomainGovernedArtifact])
-    (:primary-key :ilo-isco-occupational-classification/entityId)
-    (:required [:ilo-isco-occupational-classification/entityId :ilo-isco-occupational-classification/blueprintCode :ilo-isco-occupational-classification/linkedIscoCode :ilo-isco-occupational-classification/operationalScope :ilo-isco-occupational-classification/status :ilo-isco-occupational-classification/complexityScore :ilo-isco-occupational-classification/lastModifiedAt])
-    (:invariant "Each ISCOOperationalBlueprint must reference exactly one ISCOOccupationalNode via linkedIscoCode; a unit group node may have at most one act")
-    (:meaning "Binding between an ISCO occupational node and its operational blueprint artifact"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :isco-occupational-governance/entityId)
+    (:required [:isco-occupational-governance/entityId :isco-occupational-governance/blueprintCode :isco-occupational-governance/activatedAt :isco-occupational-governance/statusLabel])
+    (:invariant "If executionMode equals VALIDATE_AND_EXECUTE, then validationDigest must be a non-empty SHA-256 hex string.")
+    (:meaning "Ensures that no operational blueprint can transition to VALIDATE_AND_EXECUTE without a valid validationDigest."))
 
-  (class :ilo-isco-occupational-classification/IscocatalogBoundaryDeclaration
+  (class :isco-occupational-governance/IscomigrationRecord
     (:extends [:kotoba/Resource])
-    (:implements [:ilo-isco-occupational-classification/DomainGovernedArtifact])
-    (:primary-key :ilo-isco-occupational-classification/entityId)
-    (:required [:ilo-isco-occupational-classification/entityId :ilo-isco-occupational-classification/declaringRepo :ilo-isco-occupational-classification/targetRepo :ilo-isco-occupational-classification/declarationDate :ilo-isco-occupational-classification/isResolved :ilo-isco-occupational-classification/resolutionNote])
-    (:invariant "Every ISCOMigrationRecord must reference a valid sourceRevision; migration records must not overlap in time for the same source repository.")
-    (:meaning "Provenance tracking of catalog artifacts from upstream migration sources"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :isco-occupational-governance/entityId)
+    (:required [:isco-occupational-governance/entityId :isco-occupational-governance/sourceRepo :isco-occupational-governance/targetRepo :isco-occupational-governance/migrationStatus :isco-occupational-governance/recordCount :isco-occupational-governance/migratedAt])
+    (:invariant "No two IscomigrationRecord instances may share identical (sourceRepo, targetRepo, catalogVersion) tuples.")
+    (:meaning "Prevents duplicate migration records for the same source-to-target repository transition within a single catalog version."))
 
-  (class :ilo-isco-occupational-classification/IscomigrationRecord
+  (class :isco-occupational-governance/IscocatalogBoundaryDeclaration
     (:extends [:kotoba/Resource])
-    (:implements [:ilo-isco-occupational-classification/DomainGovernedArtifact])
-    (:primary-key :ilo-isco-occupational-classification/entityId)
-    (:required [:ilo-isco-occupational-classification/entityId :ilo-isco-occupational-classification/sourceRepo :ilo-isco-occupational-classification/sourceRevision :ilo-isco-occupational-classification/migrationDate :ilo-isco-occupational-classification/fileCount :ilo-isco-occupational-classification/totalSizeBytes :ilo-isco-occupational-classification/hasSubsequentChanges])
-    (:invariant "All ISCOOperationalBlueprints managed by a workforce coordination must share a common coordinationScope; retired blueprints must be unlinked")
-    (:meaning "Coordination scope governing which operational blueprints fall under workforce management"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :isco-occupational-governance/entityId)
+    (:required [:isco-occupational-governance/entityId :isco-occupational-governance/declaringRepo :isco-occupational-governance/targetRepo :isco-occupational-governance/declarationType :isco-occupational-governance/resolved :isco-occupational-governance/declaredAt])
+    (:invariant "reviewStatus transitions must follow the sequence DRAFT → UNDER_REVIEW → APPROVED or DRAFT → UNDER_REVIEW → REJECTED; no skip transitions ar")
+    (:meaning "Enforces that workforce coordination records follow a strict review status progression."))
 
-  (class :ilo-isco-occupational-classification/IscoworkforceCoordination
+  (class :isco-occupational-governance/IscoworkforceCoordination
     (:extends [:kotoba/Resource])
-    (:implements [:ilo-isco-occupational-classification/DomainGovernedArtifact])
-    (:primary-key :ilo-isco-occupational-classification/entityId)
-    (:required [:ilo-isco-occupational-classification/entityId :ilo-isco-occupational-classification/coordinationScope :ilo-isco-occupational-classification/coordinatorName :ilo-isco-occupational-classification/activeOccupationCount :ilo-isco-occupational-classification/reviewCadence :ilo-isco-occupational-classification/lastReviewedAt])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :isco-occupational-governance/entityId)
+    (:required [:isco-occupational-governance/entityId :isco-occupational-governance/coordinationScope :isco-occupational-governance/reviewStatus :isco-occupational-governance/coordinatorId :isco-occupational-governance/alignmentScore :isco-occupational-governance/reviewedAt])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A coordination artifact linking ISCO occupational data to workforce planning activities within the cloud-itonami organization."))
+    (:meaning "Coordinates workforce alignment across occupational nodes, blueprints, and migration records within the cloud-itonami platform."))
 
-  (relation :ilo-isco-occupational-classification/catalogContainsOccupationalNode
-    (:from :ilo-isco-occupational-classification/IscostandardCatalog)
-    (:to :ilo-isco-occupational-classification/IscooccupationalNode)
-    (:foreign-key :ilo-isco-occupational-classification/entityId))
+  (relation :isco-occupational-governance/catalogContainsNode
+    (:from :isco-occupational-governance/IscostandardCatalog)
+    (:to :isco-occupational-governance/IscooccupationalNode)
+    (:foreign-key :isco-occupational-governance/entityId))
 
-  (relation :ilo-isco-occupational-classification/occupationalNodeHasBlueprint
-    (:from :ilo-isco-occupational-classification/IscooccupationalNode)
-    (:to :ilo-isco-occupational-classification/IscooperationalBlueprint)
-    (:foreign-key :ilo-isco-occupational-classification/entityId))
+  (relation :isco-occupational-governance/nodeMappedToBlueprint
+    (:from :isco-occupational-governance/IscooccupationalNode)
+    (:to :isco-occupational-governance/IscooperationalBlueprint)
+    (:foreign-key :isco-occupational-governance/entityId))
 
-  (relation :ilo-isco-occupational-classification/boundaryDeclarationPointsToCatalog
-    (:from :ilo-isco-occupational-classification/IscocatalogBoundaryDeclaration)
-    (:to :ilo-isco-occupational-classification/IscostandardCatalog)
-    (:foreign-key :ilo-isco-occupational-classification/entityId))
+  (relation :isco-occupational-governance/migrationBridgesRepos
+    (:from :isco-occupational-governance/IscomigrationRecord)
+    (:to :isco-occupational-governance/IscocatalogBoundaryDeclaration)
+    (:foreign-key :isco-occupational-governance/entityId))
 
-  (relation :ilo-isco-occupational-classification/migrationRecordCoversCatalog
-    (:from :ilo-isco-occupational-classification/IscomigrationRecord)
-    (:to :ilo-isco-occupational-classification/IscostandardCatalog)
-    (:foreign-key :ilo-isco-occupational-classification/entityId))
+  (relation :isco-occupational-governance/coordinationCoversBlueprint
+    (:from :isco-occupational-governance/IscoworkforceCoordination)
+    (:to :isco-occupational-governance/IscooperationalBlueprint)
+    (:foreign-key :isco-occupational-governance/entityId))
 
-  (relation :ilo-isco-occupational-classification/workforceCoordinationManagesBlueprints
-    (:from :ilo-isco-occupational-classification/IscoworkforceCoordination)
-    (:to :ilo-isco-occupational-classification/IscooperationalBlueprint)
-    (:foreign-key :ilo-isco-occupational-classification/entityId))
+  (relation :isco-occupational-governance/declarationResolvesCatalog
+    (:from :isco-occupational-governance/IscocatalogBoundaryDeclaration)
+    (:to :isco-occupational-governance/IscostandardCatalog)
+    (:foreign-key :isco-occupational-governance/entityId))
 
-  (action :ilo-isco-occupational-classification/sync-isco-standard-catalog
-    (:target :ilo-isco-occupational-classification/IscostandardCatalog)
+  (cross-relation :isco-occupational-governance/iscoOccupationalGovernanceToRepositoryAnchor
+    (:from :isco-occupational-governance/IscostandardCatalog)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :isco-occupational-governance/repositoryAnchorId))
+
+  (cross-relation :isco-occupational-governance/iscoOccupationalGovernanceToCanonicalParent
+    (:from :isco-occupational-governance/IscostandardCatalog)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :isco-occupational-governance/canonicalTargetId))
+
+  (action :isco-occupational-governance/activate-isco-operational-blueprint
+    (:target :isco-occupational-governance/IscooperationalBlueprint)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Synchronize the ISCO-08 standard catalog from the authoritative ILO source, updating node counts and revision metadata."))
+    (:meaning "Activates an operational blueprint by setting executionMode to VALIDATE_AND_EXECUTE and recording the activation timestamp."))
 
-  (action :ilo-isco-occupational-classification/promote-isco-occupational-node
-    (:target :ilo-isco-occupational-classification/IscooccupationalNode)
+  (action :isco-occupational-governance/promote-isco-occupational-node
+    (:target :isco-occupational-governance/IscooccupationalNode)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Promote an occupational node from draft to active status within the ISCO-08 hierarchy, validating parent-child relationships."))
+    (:meaning "Promotes an occupational node into active governance within the ISCO-08 hierarchy, recording the promotion timestamp."))
 
-  (action :ilo-isco-occupational-classification/resolve-catalog-boundary-declaration
-    (:target :ilo-isco-occupational-classification/IscocatalogBoundaryDeclaration)
+  (action :isco-occupational-governance/register-isco-migration-record
+    (:target :isco-occupational-governance/IscomigrationRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark a catalog boundary declaration as resolved, recording the final decision on catalog placement between repositories."))
+    (:meaning "Registers a new migration event between catalog boundaries and repositories for occupational data tracking."))
 
-  (action :ilo-isco-occupational-classification/register-isco-migration-record
-    (:target :ilo-isco-occupational-classification/IscomigrationRecord)
+  (action :isco-occupational-governance/resolve-catalog-boundary-declaration
+    (:target :isco-occupational-governance/IscocatalogBoundaryDeclaration)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Register a new migration provenance record for ISCO artifacts migrated from an upstream repository."))
+    (:meaning "Marks a boundary declaration as resolved when the catalog ownership conflict between repositories has been adjudicated."))
 
-  (action :ilo-isco-occupational-classification/activate-isco-operational-blueprint
-    (:target :ilo-isco-occupational-classification/IscooperationalBlueprint)
+  (action :isco-occupational-governance/review-isco-workforce-coordination
+    (:target :isco-occupational-governance/IscoworkforceCoordination)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Transition an operational blueprint from draft to active status, linking it to its corresponding ISCO occupational node."))
+    (:meaning "Advances the review status of a workforce coordination record through the approval pipeline."))
 
-  (action :ilo-isco-occupational-classification/review-isco-workforce-coordination
-    (:target :ilo-isco-occupational-classification/IscoworkforceCoordination)
+  (action :isco-occupational-governance/sync-isco-standard-catalog
+    (:target :isco-occupational-governance/IscostandardCatalog)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Perform a periodic review of workforce coordination activities, updating the lastReviewedAt timestamp and active occupation counts."))
+    (:meaning "Triggers synchronization of the ISCO-08 standard catalog metadata with the upstream ILO source, updating lastSyncedAt."))
 
 )

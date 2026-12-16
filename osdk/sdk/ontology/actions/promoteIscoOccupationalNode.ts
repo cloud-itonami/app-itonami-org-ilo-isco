@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace promoteIscoOccupationalNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -53,28 +59,34 @@ export namespace promoteIscoOccupationalNode {
       nullable: false;
       type: 'string';
     };
-    iscoTitle: {
-      displayName: 'IscoTitle';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    promotedAt: {
+      displayName: 'PromotedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    titleEn: {
+      displayName: 'TitleEn';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    iscoTitleJa: {
-      displayName: 'IscoTitleJa';
+    titleJa: {
+      displayName: 'TitleJa';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    isUnitGroup: {
-      displayName: 'IsUnitGroup';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    parentCode: {
-      displayName: 'ParentCode';
-      multiplicity: false;
-      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,9 +104,11 @@ export namespace promoteIscoOccupationalNode {
   };
 
   /**
-   * Promote an occupational node from draft to active status within the ISCO-08 hierarchy, validating parent-child relationships.
+   * Promotes an occupational node into active governance within the ISCO-08 hierarchy, recording the promotion timestamp.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -109,13 +123,15 @@ export namespace promoteIscoOccupationalNode {
 
     readonly iscoCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly iscoTitle: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly iscoTitleJa: ActionParam.PrimitiveType<'string'>;
+    readonly promotedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly isUnitGroup?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly parentCode?: ActionParam.PrimitiveType<'string'> | null;
+    readonly titleEn: ActionParam.PrimitiveType<'string'>;
+
+    readonly titleJa: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace promoteIscoOccupationalNode {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Promote an occupational node from draft to active status within the ISCO-08 hierarchy, validating parent-child relationships.
+     * Promotes an occupational node into active governance within the ISCO-08 hierarchy, recording the promotion timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: promoteIscoOccupationalNode.Params,
@@ -140,12 +156,13 @@ export namespace promoteIscoOccupationalNode {
 }
 
 /**
- * Promote an occupational node from draft to active status within the ISCO-08 hierarchy, validating parent-child relationships.
+ * Promotes an occupational node into active governance within the ISCO-08 hierarchy, recording the promotion timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
@@ -153,17 +170,18 @@ export namespace promoteIscoOccupationalNode {
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"integer">} [hierarchyLevel]
  * @param {ActionParam.PrimitiveType<"string">} iscoCode
- * @param {ActionParam.PrimitiveType<"string">} iscoTitle
- * @param {ActionParam.PrimitiveType<"string">} iscoTitleJa
- * @param {ActionParam.PrimitiveType<"boolean">} [isUnitGroup]
- * @param {ActionParam.PrimitiveType<"string">} [parentCode]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [promotedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} titleEn
+ * @param {ActionParam.PrimitiveType<"string">} titleJa
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface promoteIscoOccupationalNode extends ActionDefinition<promoteIscoOccupationalNode.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'promoteIscoOccupationalNode';
-    description: 'Promote an occupational node from draft to active status within the ISCO-08 hierarchy, validating parent-child relationships.';
+    description: 'Promotes an occupational node into active governance within the ISCO-08 hierarchy, recording the promotion timestamp.';
     displayName: 'Promote ISCO Occupational Node';
     modifiedEntities: {
       IscooccupationalNode: {

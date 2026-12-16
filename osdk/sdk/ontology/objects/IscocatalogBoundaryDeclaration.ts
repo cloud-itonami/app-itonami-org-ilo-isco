@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { IscomigrationRecord } from './IscomigrationRecord.js';
 import type { IscostandardCatalog } from './IscostandardCatalog.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -17,24 +18,34 @@ import type {
 
 export namespace IscocatalogBoundaryDeclaration {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'declarationDate'
+    | 'declarationType'
+    | 'declaredAt'
     | 'declaringRepo'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isResolved'
-    | 'resolutionNote'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'resolved'
     | 'targetRepo'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly declaredCatalogs: IscostandardCatalog.ObjectSet;
+    readonly migrationRecord: $SingleLinkAccessor<IscomigrationRecord>;
+    readonly resolvedCatalogs: IscostandardCatalog.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,9 +55,15 @@ export namespace IscocatalogBoundaryDeclaration {
     /**
      *   property status: active
      *
-     *   display name: 'DeclarationDate'
+     *   display name: 'DeclarationType'
      */
-    readonly declarationDate: $PropType['timestamp'] | undefined;
+    readonly declarationType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeclaredAt'
+     */
+    readonly declaredAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -80,15 +97,21 @@ export namespace IscocatalogBoundaryDeclaration {
     /**
      *   property status: active
      *
-     *   display name: 'IsResolved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isResolved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResolutionNote'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly resolutionNote: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Resolved'
+     */
+    readonly resolved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -140,7 +163,7 @@ export interface IscocatalogBoundaryDeclaration extends $ObjectTypeDefinition {
     strictProps: IscocatalogBoundaryDeclaration.StrictProps;
     requiredProps: 'entityId';
     apiName: 'IscocatalogBoundaryDeclaration';
-    description: 'A formal declaration artifact that asserts which repository holds the authoritative ISCO-08 catalog boundary, used to resolve catalog placement disputes.';
+    description: 'A formal declaration artifact that establishes or resolves the boundary between catalog ownership and catalog consumption.';
     displayName: 'ISCO Catalog Boundary Declaration';
     icon: {
       type: 'blueprint';
@@ -149,18 +172,25 @@ export interface IscocatalogBoundaryDeclaration extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      declaredCatalogs: $ObjectMetadata.Link<IscostandardCatalog, true>;
+      migrationRecord: $ObjectMetadata.Link<IscomigrationRecord, false>;
+      resolvedCatalogs: $ObjectMetadata.Link<IscostandardCatalog, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,9 +200,15 @@ export interface IscocatalogBoundaryDeclaration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeclarationDate'
+       *   display name: 'DeclarationType'
        */
-      declarationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      declarationType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeclaredAt'
+       */
+      declaredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,15 +242,21 @@ export interface IscocatalogBoundaryDeclaration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsResolved'
+       *   display name: 'OntologyVerificationState'
        */
-      isResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResolutionNote'
+       *   display name: 'RepositoryAnchorId'
        */
-      resolutionNote: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Resolved'
+       */
+      resolved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *

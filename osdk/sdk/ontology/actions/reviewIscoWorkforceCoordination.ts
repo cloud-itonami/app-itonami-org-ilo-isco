@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace reviewIscoWorkforceCoordination {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    activeOccupationCount: {
-      displayName: 'ActiveOccupationCount';
+    alignmentScore: {
+      displayName: 'AlignmentScore';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'double';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     coordinationScope: {
       displayName: 'CoordinationScope';
@@ -23,8 +29,8 @@ export namespace reviewIscoWorkforceCoordination {
       nullable: false;
       type: 'string';
     };
-    coordinatorName: {
-      displayName: 'CoordinatorName';
+    coordinatorId: {
+      displayName: 'CoordinatorId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,16 +65,28 @@ export namespace reviewIscoWorkforceCoordination {
       nullable: false;
       type: 'string';
     };
-    lastReviewedAt: {
-      displayName: 'LastReviewedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reviewedAt: {
+      displayName: 'ReviewedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    reviewCadence: {
-      displayName: 'ReviewCadence';
+    reviewStatus: {
+      displayName: 'ReviewStatus';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -86,14 +104,16 @@ export namespace reviewIscoWorkforceCoordination {
   };
 
   /**
-   * Perform a periodic review of workforce coordination activities, updating the lastReviewedAt timestamp and active occupation counts.
+   * Advances the review status of a workforce coordination record through the approval pipeline.
    */
   export interface Params {
-    readonly activeOccupationCount: ActionParam.PrimitiveType<'integer'>;
+    readonly alignmentScore?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly coordinationScope: ActionParam.PrimitiveType<'string'>;
 
-    readonly coordinatorName: ActionParam.PrimitiveType<'string'>;
+    readonly coordinatorId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,9 +125,13 @@ export namespace reviewIscoWorkforceCoordination {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastReviewedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reviewCadence?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reviewedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly reviewStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace reviewIscoWorkforceCoordination {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Perform a periodic review of workforce coordination activities, updating the lastReviewedAt timestamp and active occupation counts.
+     * Advances the review status of a workforce coordination record through the approval pipeline.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: reviewIscoWorkforceCoordination.Params,
@@ -132,29 +156,32 @@ export namespace reviewIscoWorkforceCoordination {
 }
 
 /**
- * Perform a periodic review of workforce coordination activities, updating the lastReviewedAt timestamp and active occupation counts.
+ * Advances the review status of a workforce coordination record through the approval pipeline.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} activeOccupationCount
+ * @param {ActionParam.PrimitiveType<"double">} [alignmentScore]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} coordinationScope
- * @param {ActionParam.PrimitiveType<"string">} coordinatorName
+ * @param {ActionParam.PrimitiveType<"string">} coordinatorId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastReviewedAt]
- * @param {ActionParam.PrimitiveType<"string">} [reviewCadence]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [reviewedAt]
+ * @param {ActionParam.PrimitiveType<"string">} reviewStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface reviewIscoWorkforceCoordination extends ActionDefinition<reviewIscoWorkforceCoordination.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'reviewIscoWorkforceCoordination';
-    description: 'Perform a periodic review of workforce coordination activities, updating the lastReviewedAt timestamp and active occupation counts.';
+    description: 'Advances the review status of a workforce coordination record through the approval pipeline.';
     displayName: 'Review ISCO Workforce Coordination';
     modifiedEntities: {
       IscoworkforceCoordination: {

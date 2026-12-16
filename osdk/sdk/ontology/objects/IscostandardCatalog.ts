@@ -3,7 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { IscooccupationalNode } from './IscooccupationalNode.js';
 import type { IscocatalogBoundaryDeclaration } from './IscocatalogBoundaryDeclaration.js';
-import type { IscomigrationRecord } from './IscomigrationRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,33 +20,48 @@ import type {
 
 export namespace IscostandardCatalog {
   export type PropertyKeys =
-    | 'catalogRevision'
+    | 'boundaryDeclared'
+    | 'canonicalTargetId'
+    | 'catalogVersion'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAuthoritative'
-    | 'issuingBody'
     | 'lastSyncedAt'
     | 'nodeCount'
-    | 'standardCode'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceOrigin'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly declaringDeclaration: $SingleLinkAccessor<IscocatalogBoundaryDeclaration>;
-    readonly migrationRecords: $SingleLinkAccessor<IscomigrationRecord>;
     readonly occupationalNodes: IscooccupationalNode.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CatalogRevision'
+     *   display name: 'BoundaryDeclared'
      */
-    readonly catalogRevision: $PropType['string'] | undefined;
+    readonly boundaryDeclared: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CatalogVersion'
+     */
+    readonly catalogVersion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,18 +95,6 @@ export namespace IscostandardCatalog {
     /**
      *   property status: active
      *
-     *   display name: 'IsAuthoritative'
-     */
-    readonly isAuthoritative: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'IssuingBody'
-     */
-    readonly issuingBody: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'LastSyncedAt'
      */
     readonly lastSyncedAt: $PropType['timestamp'] | undefined;
@@ -103,9 +107,21 @@ export namespace IscostandardCatalog {
     /**
      *   property status: active
      *
-     *   display name: 'StandardCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly standardCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceOrigin'
+     */
+    readonly sourceOrigin: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,8 +164,8 @@ export interface IscostandardCatalog extends $ObjectTypeDefinition {
     strictProps: IscostandardCatalog.StrictProps;
     requiredProps: 'entityId';
     apiName: 'IscostandardCatalog';
-    description: 'The authoritative catalog boundary for the ILO ISCO-08 occupational classification standard, representing the canonical source of occupational codes and titles.';
-    displayName: 'ISCO-08 Standard Catalog';
+    description: 'Represents the ILO ISCO-08 occupational classification standard boundary declaration and catalog provenance metadata.';
+    displayName: 'ISCO Standard Catalog';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,15 +173,16 @@ export interface IscostandardCatalog extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       declaringDeclaration: $ObjectMetadata.Link<IscocatalogBoundaryDeclaration, false>;
-      migrationRecords: $ObjectMetadata.Link<IscomigrationRecord, false>;
       occupationalNodes: $ObjectMetadata.Link<IscooccupationalNode, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -174,9 +191,21 @@ export interface IscostandardCatalog extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CatalogRevision'
+       *   display name: 'BoundaryDeclared'
        */
-      catalogRevision: $PropertyDef<'string', 'nullable', 'single'>;
+      boundaryDeclared: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CatalogVersion'
+       */
+      catalogVersion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,18 +239,6 @@ export interface IscostandardCatalog extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAuthoritative'
-       */
-      isAuthoritative: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'IssuingBody'
-       */
-      issuingBody: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'LastSyncedAt'
        */
       lastSyncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -234,9 +251,21 @@ export interface IscostandardCatalog extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'StandardCode'
+       *   display name: 'OntologyVerificationState'
        */
-      standardCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceOrigin'
+       */
+      sourceOrigin: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

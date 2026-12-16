@@ -1,0 +1,48 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-org-ilo-isco
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.iscooccupationalgovernance.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-org-ilo-isco")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 6)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 2383)
+    (:md/sha256 "cf07c715d5d66fc688ebde4932bbf8ee7f7fc07ceaec61ef652cd4092cdc281d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MIGRATION-TODO.md")
+    (:md/role :doc)
+    (:md/bytes 2558)
+    (:md/sha256 "2932c1eaf743247009fb059f900ccbf55a39d76bd1ef2d2b44a1ac240a45adef"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 5585)
+    (:md/sha256 "2e77680c378a724fd4b23b4fa13a70a7b194c609683d611cbb755fc5bdee6cec"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/adr/0001-inherited-scaffold-not-a-catalog.md")
+    (:md/role :adr)
+    (:md/bytes 6373)
+    (:md/sha256 "9dfb92c8bbeea1741efb8138662dfa276725ee7a6a08e9b2f5313c975365bb12"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 8277)
+    (:md/sha256 "145d004d33dfc2d0f4788ddab4ea8d165d5c58e5e74e4e7359dc974491c2aa69"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "kotoba/README.md")
+    (:md/role :readme)
+    (:md/bytes 4642)
+    (:md/sha256 "5f11b2ad02781b019cea2b813672a542cf6780b53639d67a58012134f1605790"))
+
+)

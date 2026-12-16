@@ -18,26 +18,32 @@ import type {
 
 export namespace IscooperationalBlueprint {
   export type PropertyKeys =
+    | 'activatedAt'
     | 'blueprintCode'
-    | 'complexityScore'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastModifiedAt'
-    | 'linkedIscoCode'
-    | 'operationalScope'
-    | 'status'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'statusLabel'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coordinatingWorkforce: $SingleLinkAccessor<IscoworkforceCoordination>;
-    readonly linkedOccupationalNode: $SingleLinkAccessor<IscooccupationalNode>;
+    readonly coordinatingRecord: $SingleLinkAccessor<IscoworkforceCoordination>;
+    readonly mappedNode: $SingleLinkAccessor<IscooccupationalNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActivatedAt'
+     */
+    readonly activatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -47,9 +53,9 @@ export namespace IscooperationalBlueprint {
     /**
      *   property status: active
      *
-     *   display name: 'ComplexityScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly complexityScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +89,21 @@ export namespace IscooperationalBlueprint {
     /**
      *   property status: active
      *
-     *   display name: 'LastModifiedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LinkedIscoCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly linkedIscoCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationalScope'
+     *   display name: 'StatusLabel'
      */
-    readonly operationalScope: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Status'
-     */
-    readonly status: $PropType['string'] | undefined;
+    readonly statusLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +146,7 @@ export interface IscooperationalBlueprint extends $ObjectTypeDefinition {
     strictProps: IscooperationalBlueprint.StrictProps;
     requiredProps: 'entityId';
     apiName: 'IscooperationalBlueprint';
-    description: 'An operational blueprint artifact tied to a specific ISCO occupational code, used for workforce planning and role definition within the cloud-itonami platform.';
+    description: 'An operational blueprint artifact that maps ISCO occupational nodes to concrete workforce execution plans within cloud-itonami.';
     displayName: 'ISCO Operational Blueprint';
     icon: {
       type: 'blueprint';
@@ -155,19 +155,25 @@ export interface IscooperationalBlueprint extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coordinatingWorkforce: $ObjectMetadata.Link<IscoworkforceCoordination, false>;
-      linkedOccupationalNode: $ObjectMetadata.Link<IscooccupationalNode, false>;
+      coordinatingRecord: $ObjectMetadata.Link<IscoworkforceCoordination, false>;
+      mappedNode: $ObjectMetadata.Link<IscooccupationalNode, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActivatedAt'
+       */
+      activatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,9 +183,9 @@ export interface IscooperationalBlueprint extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ComplexityScore'
+       *   display name: 'CanonicalTargetId'
        */
-      complexityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +219,21 @@ export interface IscooperationalBlueprint extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastModifiedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LinkedIscoCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      linkedIscoCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationalScope'
+       *   display name: 'StatusLabel'
        */
-      operationalScope: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Status'
-       */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

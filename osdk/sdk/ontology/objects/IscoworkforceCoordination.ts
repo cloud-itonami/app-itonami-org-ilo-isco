@@ -17,30 +17,39 @@ import type {
 
 export namespace IscoworkforceCoordination {
   export type PropertyKeys =
-    | 'activeOccupationCount'
+    | 'alignmentScore'
+    | 'canonicalTargetId'
     | 'coordinationScope'
-    | 'coordinatorName'
+    | 'coordinatorId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastReviewedAt'
-    | 'reviewCadence'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'reviewedAt'
+    | 'reviewStatus'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly managedBlueprints: IscooperationalBlueprint.ObjectSet;
+    readonly coordinatedBlueprints: IscooperationalBlueprint.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveOccupationCount'
+     *   display name: 'AlignmentScore'
      */
-    readonly activeOccupationCount: $PropType['integer'] | undefined;
+    readonly alignmentScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,9 +59,9 @@ export namespace IscoworkforceCoordination {
     /**
      *   property status: active
      *
-     *   display name: 'CoordinatorName'
+     *   display name: 'CoordinatorId'
      */
-    readonly coordinatorName: $PropType['string'] | undefined;
+    readonly coordinatorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +95,27 @@ export namespace IscoworkforceCoordination {
     /**
      *   property status: active
      *
-     *   display name: 'LastReviewedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastReviewedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewCadence'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reviewCadence: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewedAt'
+     */
+    readonly reviewedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewStatus'
+     */
+    readonly reviewStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface IscoworkforceCoordination extends $ObjectTypeDefinition {
     strictProps: IscoworkforceCoordination.StrictProps;
     requiredProps: 'entityId';
     apiName: 'IscoworkforceCoordination';
-    description: 'A coordination artifact linking ISCO occupational data to workforce planning activities within the cloud-itonami organization.';
+    description: 'Coordinates workforce alignment across occupational nodes, blueprints, and migration records within the cloud-itonami platform.';
     displayName: 'ISCO Workforce Coordination';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface IscoworkforceCoordination extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      managedBlueprints: $ObjectMetadata.Link<IscooperationalBlueprint, true>;
+      coordinatedBlueprints: $ObjectMetadata.Link<IscooperationalBlueprint, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +182,15 @@ export interface IscoworkforceCoordination extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveOccupationCount'
+       *   display name: 'AlignmentScore'
        */
-      activeOccupationCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      alignmentScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,9 +200,9 @@ export interface IscoworkforceCoordination extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CoordinatorName'
+       *   display name: 'CoordinatorId'
        */
-      coordinatorName: $PropertyDef<'string', 'nullable', 'single'>;
+      coordinatorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +236,27 @@ export interface IscoworkforceCoordination extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastReviewedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastReviewedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewCadence'
+       *   display name: 'RepositoryAnchorId'
        */
-      reviewCadence: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewedAt'
+       */
+      reviewedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewStatus'
+       */
+      reviewStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
